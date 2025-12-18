@@ -4,11 +4,11 @@ pool: mypool1
 
 variables:
 - name: config_path
-  value: '$(System.DefaultWorkingDirectory)/infra/preprod/'
+  value: '$(System.DefaultWorkingDirectory)/parent_module/dev/'
 
 stages:
 - stage: PrePlan
-  displayName: Pre-Plan / Static code Analysis
+  displayName: Pre-Plan and SAST Analysis
   pool: mypool1
   jobs: 
   - job: TerraformValidate
@@ -69,7 +69,7 @@ stages:
 
 # - stage: costStage
 #   dependsOn: PreCommit
-#   displayName: Cost & Impact Assessment Stage
+#   displayName: Cost Assessment Stage
 #   jobs: 
 #   - job: InfraCost
 #     displayName: InfraCost
@@ -105,7 +105,7 @@ stages:
 
 - stage: approval
   dependsOn: plan
-  displayName: Approval & Governance Stage
+  displayName: Approval Stage
   jobs:
   - job: ManualApproval
     displayName: Manual Approval
@@ -117,7 +117,7 @@ stages:
 
 - stage: apply
   dependsOn: approval
-  displayName: Deploy / Apply Stage
+  displayName: Deployment Stage
   jobs:
   - job: TerraformApply
     displayName: Terraform Apply
